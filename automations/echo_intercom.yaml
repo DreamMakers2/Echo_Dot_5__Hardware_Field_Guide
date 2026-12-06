@@ -1,0 +1,69 @@
+# Working listening-state automation, with example identifiers.
+# Replace aaaaaa and bbbbbb everywhere with your actual node suffixes.
+# If entity IDs were renamed, use their actual IDs instead.
+alias: Echo intercom - instant wake
+description: Connect both Echos directly without speech recognition
+
+triggers:
+  - trigger: template
+    id: echo_a
+    value_template: >-
+      {% set d = device_id('sensor.echo_dot_5_aaaaaa_drop_in') %}
+      {% set satellite = device_entities(d)
+         | select('match', '^assist_satellite[.]')
+         | first | default('') if d else '' %}
+      {{ satellite != '' and is_state(satellite, 'listening') }}
+
+  - trigger: template
+    id: echo_b
+    value_template: >-
+      {% set d = device_id('sensor.echo_dot_5_bbbbbb_drop_in') %}
+      {% set satellite = device_entities(d)
+         | select('match', '^assist_satellite[.]')
+         | first | default('') if d else '' %}
+      {{ satellite != '' and is_state(satellite, 'listening') }}
+
+variables:
+  sensor_a: sensor.echo_dot_5_aaaaaa_drop_in
+  sensor_b: sensor.echo_dot_5_bbbbbb_drop_in
+
+  is_a: "{{ trigger.id == 'echo_a' }}"
+
+  call_action: >-
+    {{ 'esphome.echo_dot_5_aaaaaa_drop_in' if is_a
+       else 'esphome.echo_dot_5_bbbbbb_drop_in' }}
+
+  call_target: >-
+    {{ 'echo-dot-5-bbbbbb' if is_a
+       else 'echo-dot-5-aaaaaa' }}
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ is_state(sensor_a, 'idle')
+         and is_state(sensor_b, 'idle') }}
+
+actions:
+  - repeat:
+      sequence:
+        - action: "{{ call_action }}"
+          data:
+            target: "{{ call_target }}"
+          continue_on_error: true
+
+        - wait_template: >-
+            {{ is_state(sensor_a, 'connected')
+               and is_state(sensor_b, 'connected') }}
+          timeout:
+            seconds: 5
+          continue_on_timeout: true
+
+      until:
+        - condition: template
+          value_template: >-
+            {{ not (is_state(sensor_a, 'idle')
+                    and is_state(sensor_b, 'idle'))
+               or repeat.index >= 2 }}
+
+mode: single
+max_exceeded: silent
