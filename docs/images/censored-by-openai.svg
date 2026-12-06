@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" role="img" aria-label="Decorative badge reading Censored by OpenAI">
+  <rect x="0.5" y="0.5" width="199" height="39" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <g transform="rotate(-3 100 20.5)">
+    <rect x="26" y="18.5" width="148" height="5" fill="#e5484d" opacity="0.85"/>
+  </g>
+  <text x="100" y="16" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c9d1d9">Censored</text>
+  <text x="100" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#e5484d">by OpenAI</text>
+</svg>

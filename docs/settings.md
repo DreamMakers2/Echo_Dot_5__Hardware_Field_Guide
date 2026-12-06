@@ -21,7 +21,7 @@ Apply on both Echos. Open the device page in Home Assistant and use **Visit** to
 | Arbitration window | Automatic | Original configuration |
 | End of request detection | Off | Keep standard pipeline behaviour |
 | Drop In | On | Required |
-| Drop In answers | Automatically | No button press required on receiving Echo |
+| Drop In answers | Automatically | No accept prompt on the receiving Echo; that room is live once a call connects |
 | Do Not Disturb | Off | Allows calls |
 | Microphones | On | Required for wake words and calls |
 | Bluetooth calls | Off | Avoid competing call mechanisms |
@@ -30,7 +30,7 @@ Apply on both Echos. Open the device page in Home Assistant and use **Visit** to
 | Call volume | 70–80% as a starting point | Adjust to room and comfort |
 | Sounds volume | 30% as a starting point | Keep connection and disconnection audible |
 
-These are recommended settings from the troubleshooting process, not a verified export of the final successful configuration. The final change confirmed by the owner was the listening-state automation; the exact settings used after that change were not independently captured.
+These are recommended settings from the troubleshooting process, not a verified export of the final successful configuration. The configuration documented here uses the listening-state automation; the exact settings used after that change were not independently captured.
 
 ## Relevant original exported configuration
 
@@ -60,9 +60,9 @@ sound_detection=off
 separate_volumes=off
 ```
 
-The differences between this excerpt and the recommended setup are deliberate. In particular, wake events were originally disabled, and assistant volume was not separated. No bulk import is required.
+The differences between this excerpt and the recommended setup are deliberate. The table above is a **target configuration**, not the observed export. Some recommended values **differ from** the observed export: for example, wake sound removal is recommended **Off** but the excerpt shows `on`, and separate volumes is recommended **On** but the excerpt shows `off`. In particular, wake events were originally disabled, and assistant volume was not separated. No bulk import is required.
 
-The original screenshots showed Alexa in both wake-word selectors, but the boot log showed one active wake model. A duplicate selector is worth eliminating; it was not proven to be the cause of the issue.
+The owner's diagnostic notes say the original screenshots showed Alexa in both wake-word selectors, but the boot log showed one active wake model. A duplicate selector is worth eliminating; it was not proven to be the cause of the issue.
 
 ## Home Assistant
 
@@ -87,6 +87,6 @@ Hassmic uses the Echo's original Amazon acoustic event model. With Sound detecti
 | Water | `water` |
 | Beeping appliance | `beeping_appliance` |
 
-This feature is optional and unrelated to the intercom trigger. Detection operates in approximately ten-second windows, is suppressed while muted or during the Echo's own playback, and can produce false positives and missed detections. In upstream tests, a synthetic T3 smoke alarm was detected but a synthetic T4 CO pattern was missed. **Never use this as a substitute for certified smoke or carbon monoxide alarms.**
+This feature is optional and unrelated to the intercom trigger. Detection can produce false positives and missed detections, and its exact windowing and suppression behaviour are described by the upstream research linked below rather than re-stated here. **Never use this as a substitute for certified smoke or carbon monoxide alarms.**
 
 See the [upstream sound detection guide](https://github.com/Gamer92000/echo-dot-assist/blob/main/docs/GUIDE.md#sound-detection) and [acoustic model research](https://github.com/Gamer92000/echo-dot-assist/blob/main/docs/re-aed.md).
