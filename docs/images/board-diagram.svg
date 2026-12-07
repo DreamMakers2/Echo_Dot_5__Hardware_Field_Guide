@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="boardTitle boardDesc" style="max-width:100%;height:auto;background:#f7f5ef;border:1px solid #c9c2b4;border-radius:9px">
+  <title id="boardTitle">Provisional line-art diagram of the Echo Dot 5 base-side pad matrix</title>
+  <desc id="boardDesc">A reconstruction, not a photograph. The 3 by 3 gold pad matrix sits between two large gold screw holes behind the rubber foot. Pad 5 is ground, pad 8 is claimed USB D-minus, pad 7 is claimed USB D-plus, pads 1 and 2 are claimed UART RX and TX, pad 6 measured about 12 volts and must not be connected, and pads 3, 4, 9, A, and TM52 are unknown. The relative positions of pads 5, 7, and 8 are corroborated by the owner-supplied photograph. Orientation reference: FLEX SIDE silkscreen at the top.</desc>
+  <style>
+    .board { fill:#efe9dc; stroke:#2b2b2b; stroke-width:3; }
+    .hole { fill:#c8a54a; stroke:#6b5320; stroke-width:2; }
+    .pad { fill:#d8b45a; stroke:#6b5320; stroke-width:2; }
+    .pad-unknown { fill:#b9b2a2; stroke:#6b5320; stroke-width:2; stroke-dasharray:4 3; }
+    .pad-power { fill:#d97a6c; stroke:#8b2e22; stroke-width:2; }
+    .pad-ground { fill:#7fae7a; stroke:#2f5d2a; stroke-width:2; }
+    .pad-usb { fill:#7fa7d1; stroke:#2c5a86; stroke-width:2; }
+    .label { font-family:Helvetica,Arial,sans-serif; font-size:15px; fill:#1f2933; }
+    .small { font-family:Helvetica,Arial,sans-serif; font-size:13px; fill:#3b4652; }
+    .tiny { font-family:Helvetica,Arial,sans-serif; font-size:11.5px; fill:#5b6672; }
+    .leader { stroke:#5b6672; stroke-width:1.2; fill:none; }
+    .leader-claim { stroke:#2c5a86; stroke-width:1.4; stroke-dasharray:5 3; fill:none; }
+    .leader-power { stroke:#8b2e22; stroke-width:1.6; fill:none; }
+    .leader-ground { stroke:#2f5d2a; stroke-width:1.6; fill:none; }
+    .silkscreen { font-family:Helvetica,Arial,sans-serif; font-size:13px; letter-spacing:1.5px; fill:#5b6672; }
+    .j9box { fill:none; stroke:#2c5a86; stroke-width:1.6; stroke-dasharray:7 4; }
+  </style>
+
+  <!-- board outline -->
+  <rect class="board" x="300" y="110" width="600" height="470" rx="26"/>
+
+  <!-- orientation -->
+  <text class="silkscreen" x="600" y="140" text-anchor="middle">FLEX SIDE (SILKSCREEN) ▲ — BASE SIDE</text>
+  <line x1="600" y1="150" x2="600" y2="170" stroke="#5b6672" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#5b6672"/>
+    </marker>
+  </defs>
+
+  <!-- round pad A -->
+  <circle class="pad-unknown" cx="600" cy="205" r="15"/>
+  <text class="small" x="625" y="210">A — unknown</text>
+  <text class="tiny" x="625" y="226">no continuity to ground [C3]</text>
+
+  <!-- J9 field highlight -->
+  <rect class="j9box" x="505" y="250" width="195" height="196" rx="10"/>
+  <text class="tiny" x="707" y="262" fill="#2c5a86">J9 field — D+/D−/GND positions corroborated by Photograph 1</text>
+
+  <!-- 3x3 matrix -->
+  <!-- coordinates: x 530,600,670; y 280,350,420 -->
+  <g>
+    <circle class="pad" cx="530" cy="280" r="18"/>
+    <text class="label" x="530" y="286" text-anchor="middle">1</text>
+    <circle class="pad" cx="600" cy="280" r="18"/>
+    <text class="label" x="600" y="286" text-anchor="middle">2</text>
+    <circle class="pad-unknown" cx="670" cy="280" r="18"/>
+    <text class="label" x="670" y="286" text-anchor="middle">3</text>
+    <circle class="pad-unknown" cx="530" cy="350" r="18"/>
+    <text class="label" x="530" y="356" text-anchor="middle">4</text>
+    <circle class="pad-ground" cx="600" cy="350" r="18"/>
+    <text class="label" x="600" y="356" text-anchor="middle">5</text>
+    <circle class="pad-power" cx="670" cy="350" r="18"/>
+    <text class="label" x="670" y="356" text-anchor="middle">6</text>
+    <circle class="pad-usb" cx="530" cy="420" r="18"/>
+    <text class="label" x="530" y="426" text-anchor="middle">7</text>
+    <circle class="pad-usb" cx="600" cy="420" r="18"/>
+    <text class="label" x="600" y="426" text-anchor="middle">8</text>
+    <circle class="pad-unknown" cx="670" cy="420" r="18"/>
+    <text class="label" x="670" y="426" text-anchor="middle">9</text>
+  </g>
+  <text class="small" x="600" y="465" text-anchor="middle">J9 — 3 × 3 pad matrix</text>
+
+  <!-- TM52 -->
+  <circle class="pad-unknown" cx="730" cy="455" r="11"/>
+  <text class="small" x="748" y="451">TM52 — unknown</text>
+  <text class="tiny" x="748" y="467">no continuity to ground [C3]</text>
+
+  <!-- two large gold screw holes -->
+  <circle class="hole" cx="390" cy="500" r="24"/>
+  <circle class="hole" cx="810" cy="500" r="24"/>
+  <text class="tiny" x="390" y="540" text-anchor="middle">large gold screw hole</text>
+  <text class="tiny" x="810" y="540" text-anchor="middle">large gold screw hole</text>
+
+  <!-- leader lines and labels on the left -->
+  <path class="leader-claim" d="M512,280 L450,240 L290,240"/>
+  <text class="small" x="285" y="235" text-anchor="end">1 — RX? (claim)</text>
+  <text class="tiny" x="285" y="251" text-anchor="end">1.79 V; 1.8 V logic inferred [C3][I]</text>
+
+  <path class="leader-claim" d="M582,262 L500,200 L290,200"/>
+  <text class="small" x="285" y="195" text-anchor="end">2 — TX? (claim)</text>
+  <text class="tiny" x="285" y="211" text-anchor="end">1.79 V; no console capture [C3]</text>
+
+  <path class="leader" d="M512,350 L450,315 L290,315"/>
+  <text class="small" x="285" y="310" text-anchor="end">4 — unknown</text>
+  <text class="tiny" x="285" y="326" text-anchor="end">0 V measured [C3]</text>
+
+  <path class="leader-ground" d="M600,368 L600,390 L450,390 L290,390"/>
+  <text class="small" x="285" y="385" text-anchor="end">5 — GND</text>
+  <text class="tiny" x="285" y="401" text-anchor="end">0 V; continuity to shell [C3]</text>
+
+  <path class="leader-claim" d="M582,420 L450,420 L290,420"/>
+  <text class="small" x="285" y="430" text-anchor="end">8 — USB D− (claim)</text>
+  <text class="tiny" x="285" y="446" text-anchor="end">install-corroborated [C4][OR]</text>
+
+  <path class="leader-claim" d="M512,438 L450,470 L290,470"/>
+  <text class="small" x="285" y="480" text-anchor="end">7 — USB D+ (claim)</text>
+  <text class="tiny" x="285" y="496" text-anchor="end">install-corroborated [C4][OR]</text>
+
+  <!-- leader lines and labels on the right -->
+  <path class="leader" d="M688,280 L760,280 L920,280"/>
+  <text class="small" x="925" y="275">3 — unknown</text>
+  <text class="tiny" x="925" y="291">0.02 V measured [C3]</text>
+
+  <path class="leader-power" d="M688,350 L760,350 L920,350"/>
+  <text class="small" x="925" y="345">6 — ~12.09 V measured</text>
+  <text class="tiny" x="925" y="361">DO NOT CONNECT [C3]</text>
+
+  <path class="leader" d="M688,420 L760,420 L920,420"/>
+  <text class="small" x="925" y="415">9 — unknown</text>
+  <text class="tiny" x="925" y="431">1.79 V measured [C3]</text>
+
+  <!-- note and legend -->
+  <text class="tiny" x="600" y="606" text-anchor="middle">Not to scale. Line-art reconstruction from community descriptions [C3][C4]; D+/D−/GND positions match Photograph 1.</text>
+  <rect x="300" y="620" width="600" height="40" rx="6" fill="#fffdf7" stroke="#c9c2b4"/>
+  <circle class="pad-ground" cx="320" cy="640" r="8"/>
+  <text class="tiny" x="334" y="644">GND</text>
+  <circle class="pad-usb" cx="420" cy="640" r="8"/>
+  <text class="tiny" x="434" y="644">USB (claim)</text>
+  <circle class="pad-power" cx="540" cy="640" r="8"/>
+  <text class="tiny" x="554" y="644">power — do not connect</text>
+  <circle class="pad-unknown" cx="750" cy="640" r="8"/>
+  <text class="tiny" x="764" y="644">unknown</text>
+</svg>

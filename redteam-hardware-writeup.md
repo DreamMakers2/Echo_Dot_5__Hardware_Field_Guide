@@ -14,13 +14,13 @@
 | --- | --- |
 | Deliverable | `redteam-hardware-writeup.md`, workspace root |
 | Subject | Amazon Echo Dot (5th generation), 2022 release, model **C2N6L4**, project codename **`cannoli`** |
-| Publication transformed | `DreamMakers2/AmazonEcho5-Intercom` at commit `333bfd0adb68ccc8e8f9163ffb85b5ccf0cca0dd`, 2026-12-06T20:02:44+01:00 |
+| Publication transformed | `DreamMakers2/echo-dot-5-hardware-field-guide` at commit `333bfd0adb68ccc8e8f9163ffb85b5ccf0cca0dd`, 2026-12-06T20:02:44+01:00 |
 | Local working copy consulted | `17626c7` plus ignored, unpublished hardware notes, tools, logs, and backups |
 | Evidence cut-off | 2026-12-06T21:50Z |
 | Status | Educational field guide. Not a vendor manual, not a turnkey exploit, not a reliability benchmark. |
 | Owner-reported findings | Preserved as owner-reported and experimental, never re-branded as test results. |
 | Custom firmware | Referenced generically only. No URL, download link, repository link, release link, or image link appears in this document. |
-| GitHub changes | None. Written offline; nothing committed, pushed, opened as a pull request, or posted. |
+| GitHub changes | Commit `dc68dbd52d42d75d7ab673146b37af33267868fd` on `main`, 2026-12-06: this write-up and the J9 photograph were published. |
 
 ---
 
@@ -814,134 +814,7 @@ What it does not corroborate: any voltage. Pad 6's ~12.09 V, the ~1.79 V reading
 
 ### 8.2 Labelled line-art diagram
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="boardTitle boardDesc" style="max-width:100%;height:auto;background:#f7f5ef;border:1px solid #c9c2b4;border-radius:9px">
-  <title id="boardTitle">Provisional line-art diagram of the Echo Dot 5 base-side pad matrix</title>
-  <desc id="boardDesc">A reconstruction, not a photograph. The 3 by 3 gold pad matrix sits between two large gold screw holes behind the rubber foot. Pad 5 is ground, pad 8 is claimed USB D-minus, pad 7 is claimed USB D-plus, pads 1 and 2 are claimed UART RX and TX, pad 6 measured about 12 volts and must not be connected, and pads 3, 4, 9, A, and TM52 are unknown. The relative positions of pads 5, 7, and 8 are corroborated by the owner-supplied photograph. Orientation reference: FLEX SIDE silkscreen at the top.</desc>
-  <style>
-    .board { fill:#efe9dc; stroke:#2b2b2b; stroke-width:3; }
-    .hole { fill:#c8a54a; stroke:#6b5320; stroke-width:2; }
-    .pad { fill:#d8b45a; stroke:#6b5320; stroke-width:2; }
-    .pad-unknown { fill:#b9b2a2; stroke:#6b5320; stroke-width:2; stroke-dasharray:4 3; }
-    .pad-power { fill:#d97a6c; stroke:#8b2e22; stroke-width:2; }
-    .pad-ground { fill:#7fae7a; stroke:#2f5d2a; stroke-width:2; }
-    .pad-usb { fill:#7fa7d1; stroke:#2c5a86; stroke-width:2; }
-    .label { font-family:Helvetica,Arial,sans-serif; font-size:15px; fill:#1f2933; }
-    .small { font-family:Helvetica,Arial,sans-serif; font-size:13px; fill:#3b4652; }
-    .tiny { font-family:Helvetica,Arial,sans-serif; font-size:11.5px; fill:#5b6672; }
-    .leader { stroke:#5b6672; stroke-width:1.2; fill:none; }
-    .leader-claim { stroke:#2c5a86; stroke-width:1.4; stroke-dasharray:5 3; fill:none; }
-    .leader-power { stroke:#8b2e22; stroke-width:1.6; fill:none; }
-    .leader-ground { stroke:#2f5d2a; stroke-width:1.6; fill:none; }
-    .silkscreen { font-family:Helvetica,Arial,sans-serif; font-size:13px; letter-spacing:1.5px; fill:#5b6672; }
-    .j9box { fill:none; stroke:#2c5a86; stroke-width:1.6; stroke-dasharray:7 4; }
-  </style>
-
-  <!-- board outline -->
-  <rect class="board" x="300" y="110" width="600" height="470" rx="26"/>
-
-  <!-- orientation -->
-  <text class="silkscreen" x="600" y="140" text-anchor="middle">FLEX SIDE (SILKSCREEN) ▲ — BASE SIDE</text>
-  <line x1="600" y1="150" x2="600" y2="170" stroke="#5b6672" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 z" fill="#5b6672"/>
-    </marker>
-  </defs>
-
-  <!-- round pad A -->
-  <circle class="pad-unknown" cx="600" cy="205" r="15"/>
-  <text class="small" x="625" y="210">A — unknown</text>
-  <text class="tiny" x="625" y="226">no continuity to ground [C3]</text>
-
-  <!-- J9 field highlight -->
-  <rect class="j9box" x="505" y="250" width="195" height="196" rx="10"/>
-  <text class="tiny" x="707" y="262" fill="#2c5a86">J9 field — D+/D−/GND positions corroborated by Photograph 1</text>
-
-  <!-- 3x3 matrix -->
-  <!-- coordinates: x 530,600,670; y 280,350,420 -->
-  <g>
-    <circle class="pad" cx="530" cy="280" r="18"/>
-    <text class="label" x="530" y="286" text-anchor="middle">1</text>
-    <circle class="pad" cx="600" cy="280" r="18"/>
-    <text class="label" x="600" y="286" text-anchor="middle">2</text>
-    <circle class="pad-unknown" cx="670" cy="280" r="18"/>
-    <text class="label" x="670" y="286" text-anchor="middle">3</text>
-    <circle class="pad-unknown" cx="530" cy="350" r="18"/>
-    <text class="label" x="530" y="356" text-anchor="middle">4</text>
-    <circle class="pad-ground" cx="600" cy="350" r="18"/>
-    <text class="label" x="600" y="356" text-anchor="middle">5</text>
-    <circle class="pad-power" cx="670" cy="350" r="18"/>
-    <text class="label" x="670" y="356" text-anchor="middle">6</text>
-    <circle class="pad-usb" cx="530" cy="420" r="18"/>
-    <text class="label" x="530" y="426" text-anchor="middle">7</text>
-    <circle class="pad-usb" cx="600" cy="420" r="18"/>
-    <text class="label" x="600" y="426" text-anchor="middle">8</text>
-    <circle class="pad-unknown" cx="670" cy="420" r="18"/>
-    <text class="label" x="670" y="426" text-anchor="middle">9</text>
-  </g>
-  <text class="small" x="600" y="465" text-anchor="middle">J9 — 3 × 3 pad matrix</text>
-
-  <!-- TM52 -->
-  <circle class="pad-unknown" cx="730" cy="455" r="11"/>
-  <text class="small" x="748" y="451">TM52 — unknown</text>
-  <text class="tiny" x="748" y="467">no continuity to ground [C3]</text>
-
-  <!-- two large gold screw holes -->
-  <circle class="hole" cx="390" cy="500" r="24"/>
-  <circle class="hole" cx="810" cy="500" r="24"/>
-  <text class="tiny" x="390" y="540" text-anchor="middle">large gold screw hole</text>
-  <text class="tiny" x="810" y="540" text-anchor="middle">large gold screw hole</text>
-
-  <!-- leader lines and labels on the left -->
-  <path class="leader-claim" d="M512,280 L450,240 L290,240"/>
-  <text class="small" x="285" y="235" text-anchor="end">1 — RX? (claim)</text>
-  <text class="tiny" x="285" y="251" text-anchor="end">1.79 V; 1.8 V logic inferred [C3][I]</text>
-
-  <path class="leader-claim" d="M582,262 L500,200 L290,200"/>
-  <text class="small" x="285" y="195" text-anchor="end">2 — TX? (claim)</text>
-  <text class="tiny" x="285" y="211" text-anchor="end">1.79 V; no console capture [C3]</text>
-
-  <path class="leader" d="M512,350 L450,315 L290,315"/>
-  <text class="small" x="285" y="310" text-anchor="end">4 — unknown</text>
-  <text class="tiny" x="285" y="326" text-anchor="end">0 V measured [C3]</text>
-
-  <path class="leader-ground" d="M600,368 L600,390 L450,390 L290,390"/>
-  <text class="small" x="285" y="385" text-anchor="end">5 — GND</text>
-  <text class="tiny" x="285" y="401" text-anchor="end">0 V; continuity to shell [C3]</text>
-
-  <path class="leader-claim" d="M582,420 L450,420 L290,420"/>
-  <text class="small" x="285" y="430" text-anchor="end">8 — USB D− (claim)</text>
-  <text class="tiny" x="285" y="446" text-anchor="end">install-corroborated [C4][OR]</text>
-
-  <path class="leader-claim" d="M512,438 L450,470 L290,470"/>
-  <text class="small" x="285" y="480" text-anchor="end">7 — USB D+ (claim)</text>
-  <text class="tiny" x="285" y="496" text-anchor="end">install-corroborated [C4][OR]</text>
-
-  <!-- leader lines and labels on the right -->
-  <path class="leader" d="M688,280 L760,280 L920,280"/>
-  <text class="small" x="925" y="275">3 — unknown</text>
-  <text class="tiny" x="925" y="291">0.02 V measured [C3]</text>
-
-  <path class="leader-power" d="M688,350 L760,350 L920,350"/>
-  <text class="small" x="925" y="345">6 — ~12.09 V measured</text>
-  <text class="tiny" x="925" y="361">DO NOT CONNECT [C3]</text>
-
-  <path class="leader" d="M688,420 L760,420 L920,420"/>
-  <text class="small" x="925" y="415">9 — unknown</text>
-  <text class="tiny" x="925" y="431">1.79 V measured [C3]</text>
-
-  <!-- note and legend -->
-  <text class="tiny" x="600" y="606" text-anchor="middle">Not to scale. Line-art reconstruction from community descriptions [C3][C4]; D+/D−/GND positions match Photograph 1.</text>
-  <rect x="300" y="620" width="600" height="40" rx="6" fill="#fffdf7" stroke="#c9c2b4"/>
-  <circle class="pad-ground" cx="320" cy="640" r="8"/>
-  <text class="tiny" x="334" y="644">GND</text>
-  <circle class="pad-usb" cx="420" cy="640" r="8"/>
-  <text class="tiny" x="434" y="644">USB (claim)</text>
-  <circle class="pad-power" cx="540" cy="640" r="8"/>
-  <text class="tiny" x="554" y="644">power — do not connect</text>
-  <circle class="pad-unknown" cx="750" cy="640" r="8"/>
-  <text class="tiny" x="764" y="644">unknown</text>
-</svg>
+![Provisional line-art diagram of the Echo Dot 5 base-side J9 pad matrix, with each pad labelled](docs/images/board-diagram.svg)
 
 **Figure 1 (provisional).** Base-side pad map reconstructed from the community description. The numbering is the investigator's convention, not an official pinout. Only pads 5, 7, and 8 have an install-corroborated role, and Photograph 1 supports their relative positions; pad 6 is a measured power rail; pads 1 and 2 are a UART claim; the rest are unknown. The diagram is still a reconstruction and will be retired when the full shot list in §8.5 is filled.
 
@@ -1044,6 +917,9 @@ A photograph without a scale and an orientation marker is a nice picture, not a 
 - **Do not bridge adjacent pads:** thin wire, flux, a magnifier, and a continuity check before powering.
 - **Strain-relieve the wires.** Route them out through the recess, tape or glue them, and put the screws back before moving the unit. A wire that pulls on a pad will lift it.
 - **Stop on heat, smell, or discoloration.** A hot component or a discoloured pad is a hardware fault, not a firmware problem.
+
+> [!NOTE]
+> **The numbering skips §9 and §10.** This document goes from §8 to §11; §9–10 are absent, the gap is deliberate, and nothing has been renumbered.
 
 ---
 
@@ -1604,7 +1480,7 @@ The checklist is written to be used, not admired. Each item has a pass condition
 - [ ] **Owner-reported facts labelled.** Intercom findings not inflated into test results. **[C9][OR]**
 - [ ] **Privacy redaction.** No serials, MACs, tokens, account data, or room details. **[C9][OR]**
 - [ ] **Legal/terms acknowledged.** Official terms and warranty consequences stated. **[O2][O3]**
-- [ ] **No GitHub writes.** No commit, push, PR, issue, comment, or release. **[I]**
+- [ ] **No GitHub writes beyond the publication.** The write-up and J9 photograph were published to `main` in commit `dc68dbd` (2026-12-06); this revision made no further commit, push, PR, issue, comment, or release. **[I]**
 
 ### 14.6 Stop conditions
 
@@ -1638,7 +1514,7 @@ A citation is a promise about where a claim came from, not a promise that the cl
 | **O5** | FCC ID `2A4DH-0821` filing (model C2N6L4) | Official regulatory filing, third-party mirror | [fccid.io/2A4DH-0821](https://fccid.io/2A4DH-0821) | Model identity; internal/external photo exhibits; confidentiality of schematics, BOM, software-security description | A service manual, pinout, firmware, or repair procedure |
 | **O6** | NVD, CVE-2026-46728 | Official vulnerability record | [nvd.nist.gov/vuln/detail/CVE-2026-46728](https://nvd.nist.gov/vuln/detail/CVE-2026-46728) | U-Boot before 2026.04 allows FIT signature bypass because `hashed-nodes` is omitted from a hash | Device-specific exploitation; whether this unit is vulnerable; a full exploit |
 | **O7** | Debian u-boot patch for CVE-2026-46728 | Upstream/distro patch | [sources.debian.org/.../CVE-2026-46728-3.patch](https://sources.debian.org/src/u-boot/2025.01-3%2Bdeb13u1/debian/patches/CVE-2026-46728-3.patch) | The intended fix: rebuild the signed-node list instead of trusting `hashed-nodes` | A device-specific test; proof that Amazon backported it |
-| **O8** | Publication git history, `DreamMakers2/AmazonEcho5-Intercom` | Official repository metadata (full clone/dossier) | [github.com/DreamMakers2/AmazonEcho5-Intercom](https://github.com/DreamMakers2/AmazonEcho5-Intercom) | Five commits, hashes, timestamps, file evolution, tip `333bfd0` | Hardware behaviour; test results; the owner's unpublished notes |
+| **O8** | Publication git history, `DreamMakers2/echo-dot-5-hardware-field-guide` | Official repository metadata (full clone/dossier) | [github.com/DreamMakers2/echo-dot-5-hardware-field-guide](https://github.com/DreamMakers2/echo-dot-5-hardware-field-guide) | Five commits, hashes, timestamps, file evolution, tip `333bfd0` | Hardware behaviour; test results; the owner's unpublished notes |
 | **C1** | iFixit, Echo Dot 5th Generation Motherboard Replacement | Community repair guide | [ifixit.com/.../168416](https://www.ifixit.com/Guide/Amazon+Echo+Dot+5th+Generation+Motherboard+Replacement/168416) | Rubber foot, four T8 1.25 cm case screws, case split, microphone ribbon, four T6 0.75 cm CPU-PCB screws, retainer | Board revision mapping; torque; adhesive spec; electrical function |
 | **C2** | iFixit, Echo Dot 5th Generation Speaker Replacement | Community repair guide | [ifixit.com/.../168415](https://www.ifixit.com/Guide/Amazon+Echo+Dot+5th+Generation+Speaker+Replacement/168415) | Four T8 1 cm housing screws; four T5 1 cm speaker screws; two speaker cables; speaker access | Pinout; boot chain; flashing |
 | **C3** | Home Assistant community thread, "De-Amazonizing an Echo Dot 5th Generation..." | Community forum thread | [community.home-assistant.io/t/.../726094](https://community.home-assistant.io/t/de-amazonizing-an-echo-dot-5th-generation-for-use-as-a-wyoming-satellite-and-multiroom-speaker-in-home-assistant/726094) | J9 3 × 3 description; voltage/resistance measurements (self-flagged AI-generated, low confidence); UART and USB pin claims; one success report | A verified pinout; a UART console capture; controlled reproduction; a security proof |
@@ -1647,7 +1523,7 @@ A citation is a promise about where a claim came from, not a promise that the cl
 | **C6** | Owner's local install runbook (`docs/install/cannoli-2x-runbook.md`) | Owner-reported, unpublished | Local workspace only | Install sequence; host prerequisites; both units installed 2026-11-28; eFuse burn; ring fix; root adb; SELinux state | Independent verification; a vendor procedure; a public citation |
 | **C7** | Owner's local builder notes (`tools/...`, unpublished) | Owner-reported, unpublished | Local workspace only | Stock repack; image set; signature/verity/policy patches; keyless adb; OTA autostart off; validation notes | A vendor procedure; a public citation; independent test |
 | **C8** | Owner's local install transcripts (`logs/...`) | Owner-reported, unpublished | Local workspace only | Observed installer output; backup/write/verify sequence; two power cycles; success message | A guaranteed output; a test report; a public citation |
-| **C9** | Publication `README.md`, `docs/hardware-retrospective.md`, `docs/settings.md`, `docs/troubleshooting.md`, `automations/echo_intercom.yaml` | Owner-reported, published | [github.com/DreamMakers2/AmazonEcho5-Intercom](https://github.com/DreamMakers2/AmazonEcho5-Intercom) | Intercom use case; owner-reported findings; experimental status; settings; stale-session guidance; voice hang-up; Pryon burst; retrospective scope | Hardware preparation; pinout; flashing; recovery; independent reliability data |
+| **C9** | Publication `README.md`, `docs/intercom.md`, `docs/hardware-retrospective.md`, `docs/settings.md`, `docs/troubleshooting.md`, `automations/echo_intercom.yaml` | Owner-reported, published | [github.com/DreamMakers2/echo-dot-5-hardware-field-guide](https://github.com/DreamMakers2/echo-dot-5-hardware-field-guide) | Intercom use case; owner-reported findings; experimental status; settings; stale-session guidance; voice hang-up; Pryon burst; retrospective scope | Hardware preparation; pinout; flashing; recovery; independent reliability data |
 | **C10** | ACM WiSec 2021, "Amazon Echo Dot or the reverberating secrets of IoT devices" | Academic/community research, older Echo Dot generation | [dl.acm.org/doi/10.1145/3448300.3467820](https://dl.acm.org/doi/10.1145/3448300.3467820) | Older Echo Dot flash retained data after factory reset; a resale/data-remanence caution | 5th-generation behaviour; a secure-erase procedure; a guarantee for this model |
 
 **A note on C4.** The community device notes are the richest public description of this device's boot chain and pad matrix. They are also a project document, not a vendor manual. The document does not link to them because §16 forbids repository and release links to the custom firmware; it cites them by description and retrieval date. Where the same facts appear in C3, the forum thread is the public link. Where they do not, the claim is marked community-sourced and unlinked — a deliberate limit on reproducibility: a reader who wants the original must find the project through its own chain of custody, not through a URL here.
@@ -1716,7 +1592,7 @@ This document references the community or custom firmware **generically only**. 
 The links that do appear point to official manufacturer or platform documentation (Amazon product, terms, software-version page), an official regulatory filing mirror (FCC ID `2A4DH-0821`), an official vulnerability record (NVD), an upstream distribution patch, community repair guides (iFixit), a community forum thread (Home Assistant), an independent teardown, and the publication itself. Those are citations to sources, not distribution instructions.
 
 > [!IMPORTANT]
-> The only image embedded in this document is the owner-supplied board photograph at `docs/images/echo-dot-j9-technical.png`. It is not firmware, not a release artifact, and not a download pointer.
+> The images embedded in this document are the owner-supplied board photograph at `docs/images/echo-dot-j9-technical.png` and the provisional line-art reconstruction at `docs/images/board-diagram.svg`. Neither is firmware, a release artifact, or a download pointer.
 
 The rule exists for three reasons. **A link is not a chain of custody:** a URL can point to a different artifact tomorrow, while a stable project reference and a hash cannot. **A guide should not become a distribution channel:** a write-up can explain a technique without becoming the place where a reader downloads an untrusted image. **Reproducibility depends on provenance:** the reader should obtain the firmware through the project's documented release process, verify its hashes, and record the revision. This document gives the questions to ask, not a binary to trust. If a future revision needs to point at the project, it should use a stable reference and a recorded revision, not a direct download link.
 
